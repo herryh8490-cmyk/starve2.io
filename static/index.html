@@ -1,0 +1,1218 @@
+
+<html>
+	<head>
+		<title>Starve2.io</title>
+		<meta charset="utf-8" />
+		<link rel="stylesheet" type="text/css" href="css/game_style.css?2"/>
+		<link rel="stylesheet" type="text/css" href="css/leaderboard_style.css"/>
+		<link rel="stylesheet" type="text/css" href="css/profile_style.css"/>
+		<link rel="shortcut icon" type="image/x-icon" href="img/favicon.png" />
+		<link href="https://fonts.googleapis.com/css?family=Baloo+Paaji" rel="stylesheet"/>
+		<!-- Кириллица для HTML-окон на русском (перенос аккаунта в профиле): у Baloo Paaji её нет -->
+		<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&display=swap" rel="stylesheet"/>
+		<meta name="description" content="Survive the cold and hunger by collecting resources and crafting tools! Explore the biomes, fight some dragons and find a treasure chest!"/>
+		<meta name="keywords" content="starve, starve.io, starveio ,io games, .io, craft, battle royale, real time, browser game, html game, html5 game, flash game, jungle, nature, multiplayer, survival, hunger, cold, limaxio, crafting game, blob">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8"/>
+		<meta property="og:image" content="https://starve2.io/img/share-banner.png"/>
+		<meta property="og:title" content="Starve2.io - Free online survival game"/>
+		<meta property="og:description" content="Survive the cold and hunger by collecting resources and crafting tools! Explore the biomes, fight some dragons and find a treasure chest!"/>
+		<meta property="og:url" content="https://starve2.io/"/>
+		<meta property="og:site_name" content="Starve2.io"/>
+		<meta property="og:image:type" content="image/jpg"/>
+		<meta property="og:image:width" content="437"/>
+		<meta property="og:image:height" content="269"/>
+		<meta name="twitter:card" content="summary_large_image"/>
+		<meta name="twitter:url" content="https://starve2.io/"/>
+		<meta name="twitter:title" content="Starve2.io - Free online survival game"/>
+		<meta name="twitter:description" content="Survive the cold and hunger by collecting resource and crafting tool! Explore the biomes, fight some dragons and find a treasure chest!"/>
+		<meta name="twitter:image" content="https://starve2.io/img/share-banner.png"/>
+		<meta name="mobile-web-app-capable" content="yes"/>
+		<meta name="apple-mobile-web-app-capable" content="yes"/>
+		<meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+		<meta name="google-site-verification" content="google24f07a530af110e4" />
+		<meta name="robots" content="index, follow"/>
+		<meta name="revisit-after" content="3 days"/>
+		<meta name="googlebot" content="all"/>
+
+		<!-- ADINPLAY
+		<script src="//api.adinplay.com/libs/aiptag/pub/MFN/starve.io/tag.min.js"></script>
+		-->
+
+		<!-- <meta name="google-signin-client_id" content="397982900487-lfu35ifddn3pufetghf2c51u4kjsirpa.apps.googleusercontent.com"> -->
+
+		<style>
+			.optinbox_tpbuttons a { display: none !important; }
+		</style>
+		
+		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+		<!-- <script src="https://apis.google.com/js/platform.js"></script> -->
+	</head>
+
+	<body id="game_body">
+
+		<canvas id="game_canvas"></canvas>
+
+		<div id="loading">Loading</div>
+
+		<div id="nickname_block">
+				<input type="text" id="nickname_input" placeholder="Nickname" maxlength="16">
+		</div>
+
+		<div id="account_nickname_block">
+			<input type="text" id="account_nickname_input" placeholder="Nickname" maxlength="16">
+		</div>
+
+		<div class="md-languages" id="langselect">
+		 <label for="ul-id">
+			 <button type="button" class="ng-building">
+				 myLanguage
+			 </button>
+		 </label>
+		 <ul role="listbox" id="ul-id" class="md-whiteframe-z1" name="ul-id">
+			 <li role="option" id="langDisabled">Language</li>
+			 <li role="option">Deutsch</li>
+			 <li role="option">English</li>
+			 <li role="option">Español</li>
+			 <li role="option">Français</li>
+			 <li role="option">Polski</li>
+			 <li role="option">Português</li>
+			 <li role="option">Русский</li>
+		 </ul>
+	 </div>
+
+	 <div id="all_rights_reserved"> © Starve2.io 2026 <span id="version"></span> - <a href="./terms.html" target="_blank">Terms</a> &#38; <a href="./privacy.html" target="_blank">Privacy</a></div>
+
+		<div id="chat_block">
+				<input type="text" id="chat_input" placeholder="Enter text..." maxlength="70">
+		</div>
+
+		<div id="serverAddressBlock">
+			<input type="text" id="serverAddressInput" placeholder="https://starve2.io/?server=">
+		</div>
+
+		<div id="commandMainBox">
+			<div id="commandBoxTitle">
+				Welcome to the server <span id=commandMainBoxName></span>
+			</div>
+			<div id="commandContact">
+				To see all available commands, type <span style="color:white">help</span>. - Press <span style="color:white">ESC</span> to close this panel.
+			</div>
+			<div id="commandsBox">
+
+			</div>
+			<div id="commandTypeBlock">
+				<input id="commandInput" type="text" placeholder="> type your command here">
+			</div>
+		</div>
+
+		<div class="md-select" id="servselect"></div>
+
+		<div id="sure_delete">
+				<div id='item_delete'><img id="item_to_del"></img></div>
+				<div>DO YOU REALLY WANT TO THROW THIS ITEM ?</div>
+				<div>
+						<div id="one_delete">1 ITEM</div>
+						<div id="yes_delete">ALL ITEMS</div>
+						<div id="recycle_delete">RECYCLE</div>
+						<div id="no_delete">NO</div>
+				</div>
+				<div style="margin-top:20px;">
+						<div id="case_agree"><img id="agree" src="./img/agree.png" alt="Agree"> </img></div>
+						<div id="do_not_show"> Do not show this message again </div>
+				</div>
+		</div>
+
+		<div id="cancel_sure_delete">
+				<div>DO YOU REALLY WANT TO CANCEL <br>YOUR CRAFTING?</div>
+				<div>
+						<div id="cancel_yes_delete">YES</div>
+						<div id="cancel_no_delete">NO</div>
+				</div>
+				<div style="margin-top:20px;">
+						<div id="cancel_case_agree"><img id="cancel_agree" src="./img/agree.png"> </img></div>
+						<div id="cancel_do_not_show"> Do not show this message again </div>
+				</div>
+		</div>
+
+		<!-- Настройки в игре — как у оригинала (newstarve/index.html_option_ingame.html; стили — из его CSS): вкладки
+		     SETTINGS / CONTROLS / TOKEN / BACKUP. Без HUD Editor и Particles (переноса HUD и эффектов нет) -->
+		<div id="option_in_game">
+			<div id="option_tabs">
+				<div id="settings_tab" class="option_tab option_tab_on">SETTINGS</div>
+				<div id="controls_tab" class="option_tab">CONTROLS</div>
+				<div id="token_tab" class="option_tab">TOKEN</div>
+				<div id="backup_tab" class="option_tab">BACKUP</div>
+			</div>
+
+			<div id="settings_scroll" class="option_scroll">
+				<div class="option_group">HUD</div>
+				<div class="option_row" title="Move, resize and fade the elements of your screen: the minimap, the inventory, the leaderboard...">
+					<div class="option_label">HUD Editor</div>
+					<div id="hud_open" class="option_pill hud_option_wide">OPEN</div>
+				</div>
+				<div id="hud_reset_row" class="option_row" title="Put every element of your screen back to its place, size and opacity." style="display: none;">
+					<div class="option_label">Reset HUD</div>
+					<div id="hud_reset" class="option_pill hud_option_wide">RESET</div>
+				</div>
+				<div id="hud_open_error">You can only edit your HUD while you play.</div>
+
+				<div class="option_group">GRAPHICS</div>
+				<div class="option_row">
+					<div class="option_label">Quality</div>
+					<div id="low_ing" class="option_pill">LOW</div>
+					<div id="high_ing" class="option_pill">HIGH</div>
+				</div>
+				<div class="option_row">
+					<div class="option_label">Scale Ratio</div>
+					<input id="input_ratio" type="number" step="0.05" value="1" min="0.05" max="1">
+				</div>
+				<div class="option_row">
+					<div class="option_label">No Aliasing</div>
+					<div id="pixelated_case_agree_opt" class="option_check"><img id="pixelated_agree_ing" src="./img/agree.png" alt="Agree"></div>
+				</div>
+				<div class="option_row" title="Make your own mount see-through while flying so you can see the ground below.">
+					<div class="option_label">Transparent Flying Mount</div>
+					<div id="transparent_mount_case_agree_opt" class="option_check"><img id="transparent_mount_agree_ing" src="./img/agree.png" alt="Agree" style="display: none;"></div>
+				</div>
+				<div class="option_row" title="Draw the game as fast as your computer can, not only at each refresh of the screen.">
+					<div class="option_label">Uncap FPS</div>
+					<div id="uncap_fps_case_agree_opt" class="option_check"><img id="uncap_fps_agree_ing" src="./img/agree.png" alt="Agree" style="display: none;"></div>
+				</div>
+
+				<div class="option_group">AUTOMATION</div>
+				<div class="option_row">
+					<div class="option_label">Auto Feed</div>
+					<div id="auto_feed_case_agree_opt" class="option_check"><img id="auto_feed_agree_ing" src="./img/agree.png" alt="Agree" style="display: none;"></div>
+				</div>
+				<div class="option_row">
+					<div class="option_label">Auto Craft</div>
+					<div id="auto_craft_case_agree_opt" class="option_check"><img id="auto_craft_agree_ing" src="./img/agree.png" alt="Agree" style="display: none;"></div>
+				</div>
+				<div class="option_row">
+					<div class="option_label">Auto Recycle</div>
+					<div id="auto_recycle_case_agree_opt" class="option_check"><img id="auto_recycle_agree_ing" src="./img/agree.png" alt="Agree" style="display: none;"></div>
+				</div>
+				<div class="option_row">
+					<div class="option_label">Auto Eat</div>
+					<div id="auto_eat_case_agree_opt" class="option_check"><img id="auto_eat_agree_ing" src="./img/agree.png" alt="Agree"></div>
+				</div>
+				<div class="option_row">
+					<div class="option_label">Auto Drink</div>
+					<div id="auto_drink_case_agree_opt" class="option_check"><img id="auto_drink_agree_ing" src="./img/agree.png" alt="Agree"></div>
+				</div>
+				<div class="option_row">
+					<div class="option_label">Auto Ice</div>
+					<div id="auto_ice_case_agree_opt" class="option_check"><img id="auto_ice_agree_ing" src="./img/agree.png" alt="Agree"></div>
+				</div>
+
+				<div class="option_group">SAFETY</div>
+				<div class="option_row">
+					<div class="option_label">Safe Throw</div>
+					<div id="case_agree_opt" class="option_check"><img id="agree_ing" src="./img/agree.png" alt="Agree"></div>
+				</div>
+				<div class="option_row">
+					<div class="option_label">Safe Cancel</div>
+					<div id="cancel_case_agree_opt" class="option_check"><img id="cancel_agree_ing" src="./img/agree.png" alt="Agree"></div>
+				</div>
+
+				<div class="option_group">DISPLAY</div>
+				<div class="option_row" title="Show the frames per second under the leaderboard.">
+					<div class="option_label">Show FPS</div>
+					<div id="show_fps_case_agree_opt" class="option_check"><img id="show_fps_agree_ing" src="./img/agree.png" alt="Agree" style="display: none;"></div>
+				</div>
+				<div class="option_row" title="Show the tile you are on under the leaderboard: the x and y of the teleport command.">
+					<div class="option_label">Show Position</div>
+					<div id="show_position_case_agree_opt" class="option_check"><img id="show_position_agree_ing" src="./img/agree.png" alt="Agree" style="display: none;"></div>
+				</div>
+				<div class="option_row" title="Show how many buildings you have under the leaderboard, and the most this server lets you place: it turns orange when you get close and red at the limit.">
+					<div class="option_label">Building Count</div>
+					<div id="show_buildings_case_agree_opt" class="option_check"><img id="show_buildings_agree_ing" src="./img/agree.png" alt="Agree" style="display: none;"></div>
+				</div>
+				<div class="option_row" title="Show the id of each player next to its name and in the leaderboard: the one of the commands to give or kick.">
+					<div class="option_label">Show ID</div>
+					<div id="show_id_case_agree_opt" class="option_check"><img id="show_id_agree_ing" src="./img/agree.png" alt="Agree" style="display: none;"></div>
+				</div>
+				<div class="option_row">
+					<div class="option_label">Tooltips</div>
+					<div id="info_case_agree_opt" class="option_check"><img id="info_agree_ing" src="./img/agree.png" alt="Agree"></div>
+				</div>
+				<div class="option_row">
+					<div class="option_label">Quest Alert</div>
+					<div id="quest_case_agree_opt" class="option_check"><img id="quest_agree_ing" src="./img/agree.png" alt="Agree"></div>
+				</div>
+				<div class="option_row">
+					<div class="option_label">Roof View</div>
+					<div id="roof_view_case_agree_opt" class="option_check"><img id="roof_view_agree_ing" src="./img/agree.png" alt="Agree" style="display: none;"></div>
+				</div>
+				<div class="option_row">
+					<div class="option_label">Enemy Build</div>
+					<div id="enemy_build_case_agree_opt" class="option_check"><img id="enemy_build_agree_ing" src="./img/agree.png" alt="Agree" style="display: none;"></div>
+				</div>
+				<div class="option_row">
+					<div class="option_label">Spectator</div>
+					<div id="spectator_case_agree_opt" class="option_check"><img id="spectator_agree_ing" src="./img/agree.png" alt="Agree"></div>
+				</div>
+			</div>
+
+			<div id="controls_scroll" class="option_scroll">
+				<div class="option_row">
+					<div class="option_label">Keyboard</div>
+					<div id="azerty_ing" class="option_pill">AZERTY</div>
+					<div id="qwerty_ing" class="option_pill">QWERTY</div>
+				</div>
+				<div id="controls_columns"><span>ACTION</span><span>KEY</span><span>ALT</span></div>
+				<div id="controls_list"></div>
+			</div>
+
+			<div id="token_scroll" class="option_scroll">
+				<div class="option_group">CHARACTER LINK</div>
+				<div class="token_text">Open this link on any browser to play this character, so a teammate you trust can keep it going while you're away.</div>
+				<div class="option_row">
+					<div id="token_field"><span id="token_host">starve2.io/</span><span id="token_dots">••••••••••••••••••••••</span></div>
+					<div id="token_copy" class="option_pill">COPY</div>
+				</div>
+				<div id="token_notice">Hidden on purpose: never show it on stream or in a public chat.</div>
+				<div id="token_warning">
+					<img src="./img/lock.png" alt="" onerror="this.style.visibility='hidden'">
+					<div>
+						<div class="token_title">KEEP IT SECRET</div>
+						Anyone with this link plays your character, with its inventory, base and team, and kicks out whoever is playing it. Give it only to people you trust: it works until the character dies.
+						<div class="token_safe">Your account stays safe: the link only reaches this character.</div>
+					</div>
+				</div>
+			</div>
+
+			<div id="backup_scroll" class="option_scroll">
+				<div class="option_group">EXPORT</div>
+				<div class="option_note">Save your settings, keys and HUD in a file, or copy them as a code to paste on another computer.</div>
+				<div class="backup_buttons">
+					<div id="backup_download" class="option_pill">DOWNLOAD FILE</div>
+					<div id="backup_copy" class="option_pill">COPY CODE</div>
+				</div>
+				<div class="option_group">IMPORT</div>
+				<div class="option_note">Load a settings file, or paste a settings code below. Your settings, keys and HUD are replaced.</div>
+				<textarea id="backup_text" spellcheck="false" autocomplete="off" placeholder="Paste a settings code here"></textarea>
+				<div class="backup_buttons">
+					<label class="option_pill backup_file_button">LOAD FILE<input id="backup_file" type="file" accept=".json,.txt,application/json,text/plain"></label>
+					<div id="backup_import" class="option_pill">IMPORT CODE</div>
+				</div>
+				<div id="backup_status" class="backup_ok"></div>
+			</div>
+
+			<div id="controls_notice"><span>Click a key to change it.</span></div>
+			<div id="option_buttons">
+				<div class="quit" id="default_opt" style="display: none;">DEFAULT</div>
+				<div class="quit" id="quit_opt">QUIT</div>
+			</div>
+		</div>
+
+		<!-- Редактор HUD — как у оригинала (newstarve/new_files/index.html): рамка над каждым элементом экрана, панель
+		     SELECTED (js: views/hud.js, стили — #hud_editor …) -->
+		<div id="hud_editor">
+			<div id="hud_editor_guide_x" class="hud_editor_guide"></div>
+			<div id="hud_editor_guide_y" class="hud_editor_guide"></div>
+			<div id="hud_editor_panel">
+				<div id="hud_editor_title" title="Drag to move this window">HUD EDITOR</div>
+				<div class="option_group">SELECTED</div>
+				<div id="hud_editor_name" class="hud_editor_name hud_editor_none">Click an element of your screen</div>
+				<div class="hud_editor_row">
+					<div class="option_label">Size</div>
+					<div id="hud_editor_scale_bar" class="hud_editor_bar hud_editor_disabled"><div id="hud_editor_scale_fill" class="hud_editor_fill"></div><div id="hud_editor_scale_knob" class="hud_editor_knob"></div></div>
+					<div id="hud_editor_scale" class="hud_editor_value">-</div>
+				</div>
+				<div class="hud_editor_row">
+					<div class="option_label">Opacity</div>
+					<div id="hud_editor_opacity_bar" class="hud_editor_bar hud_editor_disabled"><div id="hud_editor_opacity_fill" class="hud_editor_fill"></div><div id="hud_editor_opacity_knob" class="hud_editor_knob"></div></div>
+					<div id="hud_editor_opacity" class="hud_editor_value">-</div>
+				</div>
+				<div class="option_row">
+					<div class="option_label">Snap to guides</div>
+					<div id="hud_editor_snap" class="option_check"><img id="hud_editor_snap_ing" src="./img/agree.png" alt="Agree"></div>
+				</div>
+				<div id="hud_editor_buttons">
+					<div class="quit hud_editor_disabled" id="hud_editor_reset">RESET</div>
+					<div class="quit" id="hud_editor_reset_all">RESET ALL</div>
+					<div class="quit" id="hud_editor_done">DONE</div>
+				</div>
+				<div class="hud_editor_hint">Drag an element to move it. Its corner, the wheel or the Size bar resize it, at 0% opacity it is hidden. The arrows nudge it, ESC closes.</div>
+			</div>
+		</div>
+
+
+
+		<div id="shop_market">
+
+			<div id="ad_content_market">
+			</div>
+
+			<div class="inventory_line_vertical" ></div>
+
+			<!-- Сделки — как у нового клиента оригинала (market_trade); порядок = game.market.items -->
+			<div class="market_scroll" id="content4">
+				<div class="market_trade">
+					<div class="market_slot">
+						<img id="wood_market" src="./img/paintbrush.png"></img>
+						<input class="market_count" id="wood_number" type="number" step="1" value="1" min="1" max="250"/>
+					</div>
+					<div class="market_line">
+						<div class="market_buy" id="buy_wood_number">BUY</div>
+						<div class="market_price"><div class="market_cost"><span id="wood_trad_number">1</span><img id="wood_trad" src="./img/berry-market.png"></img></div></div>
+					</div>
+				</div>
+				<div class="market_trade">
+					<div class="market_slot">
+						<img id="stone_market" src="./img/paintbrush.png"></img>
+						<input class="market_count" id="stone_number" type="number" step="1" value="1" min="1" max="250"/>
+					</div>
+					<div class="market_line">
+						<div class="market_buy" id="buy_stone_number">BUY</div>
+						<div class="market_price"><div class="market_cost"><span id="stone_trad_number">1</span><img id="stone_trad" src="./img/pumpkin.png"></img></div></div>
+					</div>
+				</div>
+				<div class="market_trade">
+					<div class="market_slot">
+						<img id="gold_market" src="./img/paintbrush.png"></img>
+						<input class="market_count" id="gold_number" type="number" step="1" value="1" min="1" max="250"/>
+					</div>
+					<div class="market_line">
+						<div class="market_buy" id="buy_gold_number">BUY</div>
+						<div class="market_price"><div class="market_cost"><span id="gold_trad_number">1</span><img id="gold_trad" src="./img/bread.png"></img></div></div>
+					</div>
+				</div>
+				<div class="market_trade">
+					<div class="market_slot">
+						<img id="diamond_market" src="./img/paintbrush.png"></img>
+						<input class="market_count" id="diamond_number" type="number" step="1" value="1" min="1" max="250"/>
+					</div>
+					<div class="market_line">
+						<div class="market_buy" id="buy_diamond_number">BUY</div>
+						<div class="market_price"><div class="market_cost"><span id="diamond_trad_number">1</span><img id="diamond_trad" src="./img/carrot.png"></img></div></div>
+					</div>
+				</div>
+				<div class="market_trade">
+					<div class="market_slot">
+						<img id="amethyst_market" src="./img/paintbrush.png"></img>
+						<input class="market_count" id="amethyst_number" type="number" step="1" value="1" min="1" max="250"/>
+					</div>
+					<div class="market_line">
+						<div class="market_buy" id="buy_amethyst_number">BUY</div>
+						<div class="market_price"><div class="market_cost"><span id="amethyst_trad_number">1</span><img id="amethyst_trad" src="./img/tomato.png"></img></div></div>
+					</div>
+				</div>
+				<div class="market_trade">
+					<div class="market_slot">
+						<img id="reidite_market" src="./img/paintbrush.png"></img>
+						<input class="market_count" id="reidite_number" type="number" step="1" value="1" min="1" max="250"/>
+					</div>
+					<div class="market_line">
+						<div class="market_buy" id="buy_reidite_number">BUY</div>
+						<div class="market_price"><div class="market_cost"><span id="reidite_trad_number">1</span><img id="reidite_trad" src="./img/thornbush.png"></img></div></div>
+					</div>
+				</div>
+				<div class="market_trade">
+					<div class="market_slot">
+						<img id="pumpkin_seed_market" src="./img/paintbrush.png"></img>
+						<input class="market_count" id="pumpkin_seed_number" type="number" step="1" value="1" min="1" max="250"/>
+					</div>
+					<div class="market_line">
+						<div class="market_buy" id="buy_pumpkin_seed_number">BUY</div>
+						<div class="market_price"><div class="market_cost"><span id="pumpkin_seed_trad_number">1</span><img id="pumpkin_seed_trad" src="./img/bread.png"></img></div></div>
+					</div>
+				</div>
+				<div class="market_trade">
+					<div class="market_slot">
+						<img id="carrot_seed_market" src="./img/paintbrush.png"></img>
+						<input class="market_count" id="carrot_seed_number" type="number" step="1" value="1" min="1" max="250"/>
+					</div>
+					<div class="market_line">
+						<div class="market_buy" id="buy_carrot_seed_number">BUY</div>
+						<div class="market_price"><div class="market_cost"><span id="carrot_seed_trad_number">1</span><img id="carrot_seed_trad" src="./img/pumpkin.png"></img></div></div>
+					</div>
+				</div>
+				<div class="market_trade">
+					<div class="market_slot">
+						<img id="tomato_seed_market" src="./img/paintbrush.png"></img>
+						<input class="market_count" id="tomato_seed_number" type="number" step="1" value="1" min="1" max="250"/>
+					</div>
+					<div class="market_line">
+						<div class="market_buy" id="buy_tomato_seed_number">BUY</div>
+						<div class="market_price"><div class="market_cost"><span id="tomato_seed_trad_number">1</span><img id="tomato_seed_trad" src="./img/carrot.png"></img></div></div>
+					</div>
+				</div>
+				<div class="market_trade">
+					<div class="market_slot">
+						<img id="thornbush_seed_market" src="./img/paintbrush.png"></img>
+						<input class="market_count" id="thornbush_seed_number" type="number" step="1" value="1" min="1" max="250"/>
+					</div>
+					<div class="market_line">
+						<div class="market_buy" id="buy_thornbush_seed_number">BUY</div>
+						<div class="market_price"><div class="market_cost"><span id="thornbush_seed_trad_number">1</span><img id="thornbush_seed_trad" src="./img/tomato.png"></img></div></div>
+					</div>
+				</div>
+				<div class="market_trade">
+					<div class="market_slot">
+						<img id="garlic_seed_market" src="./img/paintbrush.png"></img>
+						<input class="market_count" id="garlic_seed_number" type="number" step="1" value="1" min="1" max="250"/>
+					</div>
+					<div class="market_line">
+						<div class="market_buy" id="buy_garlic_seed_number">BUY</div>
+						<div class="market_price"><div class="market_cost"><span id="garlic_seed_trad_number">1</span><img id="garlic_seed_trad" src="./img/thornbush.png"></img></div></div>
+					</div>
+				</div>
+				<div class="market_trade">
+					<div class="market_slot">
+						<img id="watermelon_seed_market" src="./img/paintbrush.png"></img>
+						<input class="market_count" id="watermelon_seed_number" type="number" step="1" value="1" min="1" max="250"/>
+					</div>
+					<div class="market_line">
+						<div class="market_buy" id="buy_watermelon_seed_number">BUY</div>
+						<div class="market_price"><div class="market_cost"><span id="watermelon_seed_trad_number">1</span><img id="watermelon_seed_trad" src="./img/garlic.png"></img></div></div>
+					</div>
+				</div>
+				<!-- только sea farm (game.market.apply_mode): лёд за 10 дерева -->
+				<div class="market_trade">
+					<div class="market_slot">
+						<img id="ice_market" src="./img/paintbrush.png"></img>
+						<input class="market_count" id="ice_number" type="number" step="1" value="1" min="1" max="25"/>
+					</div>
+					<div class="market_line">
+						<div class="market_buy" id="buy_ice_number">BUY</div>
+						<div class="market_price"><div class="market_cost"><span id="ice_trad_number">10</span><img id="ice_trad" src="./img/wood-item-out.png"></img></div></div>
+					</div>
+				</div>
+			</div>
+
+			<div class="inventory_trait" id="inventory_trait_size"></div>
+
+			<div class=quit id="quit_market"> QUIT</div>
+		</div>
+
+				<div id="sign_window">
+					<div id="sign_content">
+						<div id="sign_up">
+							<img id="arrow_up_img_sign" src="./img/arrow-up.png" alt="Arrow up"></img>
+						</div>
+						<img id="sign_object" src="./img/sign0.png"></img>
+						<div id="sign_down">
+							<img id="arrow_down_img_sign" src="./img/arrow-down.png" alt="Arrow down"></img>
+						</div>
+					</div>
+					<div class="quit" id="ok_sign">OK</div>
+					<div class="quit" id="quit_sign">QUIT</div>
+				</div>
+
+				<div id="shop_starterkit">
+					<div class="points_shop" id=points_bank></div>
+					<div id="content3">
+						<div style="margin-bottom:5px;">
+							<div class="borders">
+								<div class="starters" id="shop_1">
+									<img id="starter1" src="./img/starter1.png" alt=" First starter kit"></img>
+									<div class="points_shop" id="price1">1K</div>
+								</div>
+							</div>
+
+							<div class="borders">
+								<div class="starters" id="shop_2">
+									<img id="starter2" src="./img/starter2.png" alt=" Second starter kit"></img>
+									<div class="points_shop" id="price2">2K</div>
+								</div>
+							</div>
+
+							<div class="borders">
+								<div class="starters" id="shop_3">
+									<img style="position:absolute;width:30px;left:304px;top:53px;" src="./img/plus-shop.png" alt="Plus shop"></img>
+									<img id="starter3" src="./img/starter3.png"  alt="Third starter kit"></img>
+									<div class="points_shop" id="price3">4K</div>
+								</div>
+							</div>
+
+							<div class="borders">
+								<div class="starters" id="shop_4">
+									<img style="position:absolute;width:30px;left:391px;top:53px;" src="./img/plus-shop.png" alt="Plus shop"></img>
+									<img id="starter4" src="./img/starter4.png"  alt="Fourth starter kit"></img>
+									<div class="points_shop" id="price4">8K</div>
+								</div>
+							</div>
+						</div>
+
+						<div class="space"></div>
+
+						<div style="margin-top:10px;">
+
+							<div class="borders">
+								<div class="starters2" id="shop_5">
+									<img id="starter5" src="./img/starter5.png" alt="Firth starter kit"></img>
+									<div class="points_shop" id="price5">16K</div>
+
+								</div>
+							</div>
+
+							<div class="borders">
+								<div class="starters2" id="shop_6">
+									<img id="starter6" src="./img/starter6.png" alt="Sixth starter kit"></img>
+									<div class="points_shop" id="price6">16K</div>
+
+								</div>
+							</div>
+
+							<div class="borders">
+								<div class="starters2" id="shop_7">
+									<img id="starter7" src="./img/starter7.png" alt="Seven starter kit"></img>
+									<div class="points_shop" id="price7">16K</div>
+
+								</div>
+							</div>
+
+							<div class="borders">
+								<div class="starters2" id="shop_8">
+									<img id="starter8" src="./img/starter9.png" alt="Eighth starter kit"></img>
+									<div class="points_shop" id="price8">16K</div>
+
+								</div>
+							</div>
+
+							<div class="borders">
+								<div class="starters2" id="shop_10">
+							<img id="starter9" src="./img/starter10.png" alt="Nineth starter kit"></img>
+							<div class="points_shop" id="price10">16K</div>
+						</div>
+					</div>
+
+							<div class="borders">
+								<div class="starters2" id="shop_9">
+							<img id="starter10" src="./img/starter8.png" alt="Tenth starter kit"></img>
+							<div class="points_shop" id="price9">20K</div>
+							</div>
+						</div>
+
+					</div>
+					<div class="inventory_trait"></div>
+					<div class="inventory_shop">
+						<img id="inv_shop1"  src="./img/empty-shop.png" alt="Empty shop"></img>
+						<img id="inv_shop2"  src="./img/empty-shop.png" alt="Empty shop"></img>
+						<img id="inv_shop3"  src="./img/empty-shop.png" alt="Empty shop"></img>
+						<img id="inv_shop4"  src="./img/empty-shop.png" alt="Empty shop"></img>
+						<img id="inv_shop5"  src="./img/empty-shop.png" alt="Empty shop"></img>
+						<img id="inv_shop6"  src="./img/empty-shop.png" alt="Empty shop"></img>
+						<img id="inv_shop7"  src="./img/empty-shop.png" alt="Empty shop"></img>
+						<img id="inv_shop8"  src="./img/empty-shop.png" alt="Empty shop"></img>
+						<img id="inv_shop9"  src="./img/empty-shop.png" alt="Empty shop"></img>
+						<img id="inv_shop10" src="./img/empty-shop.png" alt="Empty shop"></img>
+						<img id="inv_shop11" src="./img/empty-shop.png" alt="Empty shop"></img>
+						<img id="inv_shop12" src="./img/empty-shop.png" alt="Empty shop"></img>
+					</div>
+					<div id="inventory_shop_amount">
+						<span id="amount_shop1"></span>
+						<span id="amount_shop2"></span>
+						<span id="amount_shop3"></span>
+						<span id="amount_shop4"></span>
+						<span id="amount_shop5"></span>
+						<span id="amount_shop6"></span>
+						<span id="amount_shop7"></span>
+						<span id="amount_shop8"></span>
+						<span id="amount_shop9"></span>
+						<span id="amount_shop10"></span>
+						<span id="amount_shop11"></span>
+						<span id="amount_shop12"></span>
+					</div>
+
+					<div class="inventory_trait"></div>
+				</div>
+				<div id="buy_kit"> BUY</div>
+					<div class=quit id="quit3"> QUIT
+					</div>
+				</div>
+
+
+		<div id="team_box">
+		</div>
+
+		<div id="scoreboard">
+		</div>
+
+
+		<div class="block3" id="recipe_craft">
+
+			<div class="recipe">
+				<img class="inv" id="inv1" src="./img/paintbrush.png"></img>
+				<img class="inv" id="inv2" src="./img/paintbrush.png"></img>
+				<img class="inv" id="inv3" src="./img/paintbrush.png"></img>
+				<img class="inv" id="inv4" src="./img/paintbrush.png"></img>
+				<img class="inv" id="inv5" src="./img/paintbrush.png"></img>
+			</div>
+			<div>
+				<div class="number" id="numb1" style="top:10px;"></div>
+				<div class="number" id="numb2" style="top:70px;"></div>
+				<div class="number" id="numb3" style="top:130px;"></div>
+				<div class="number" id="numb4" style="top:190px;"></div>
+				<div class="number" id="numb5" style="top:250px;"></div>
+			</div>
+			<div>
+				<img class="need" id="firecraft" style="top:350px;right: 60px;" src="./img/firecraft.png" alt="How to craft a recipe"></img>
+				<img class="need" id="workcraft" style="top:300px;right: 60px;" src="./img/workcraft.png" alt="How to craft a recipe"></img>
+				<img class="need" id="watercraft" style="top:350px;right: 0px;" src="./img/watercraft.png" alt="How to craft a recipe"></img>
+				<img class="need" id="wellcraft" style="top:300px;right: 0px;" src="./img/wellcraft.png" alt="How to craft a recipe"></img>
+
+			</div>
+			<div class="content">
+				<div style="margin-bottom:-15px;">
+					<img class="img_recipe" id="img_1" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_2" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_3" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_4" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_5" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_6" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_7" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_8" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_9" src="./img/paintbrush.png"></img>
+				</div>
+				<div style="margin-bottom:-15px;">
+					<img class="img_recipe" id="img_10" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_11" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_12" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_13" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_14" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_15" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_16" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_17" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_18" src="./img/paintbrush.png"></img>
+				</div>
+				<div style="margin-bottom:-15px;">
+					<img class="img_recipe" id="img_19" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_20" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_21" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_22" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_23" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_24" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_25" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_26" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_27" src="./img/paintbrush.png"></img>
+				</div>
+				<div style="margin-bottom:-15px;">
+					<img class="img_recipe" id="img_28" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_29" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_30" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_31" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_32" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_33" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_34" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_35" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_36" src="./img/paintbrush.png"></img>
+				</div>
+				<div style="margin-bottom:-15px;">
+					<img class="img_recipe" id="img_37" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_38" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_39" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_40" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_41" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_42" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_43" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_44" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_45" src="./img/paintbrush.png"></img>
+				</div>
+				<div style="margin-bottom:-15px;">
+					<img class="img_recipe" id="img_46" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_47" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_48" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_49" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_50" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_51" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_52" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_53" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_54" src="./img/paintbrush.png"></img>
+				</div>
+				<div style="margin-bottom:-15px;">
+					<img class="img_recipe" id="img_55" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_56" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_57" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_58" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_59" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_60" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_61" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_62" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_63" src="./img/paintbrush.png"></img>
+				</div>
+				<div style="margin-bottom:-15px;">
+					<img class="img_recipe" id="img_64" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_65" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_66" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_67" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_68" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_69" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_70" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_71" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_72" src="./img/paintbrush.png"></img>
+				</div>
+				<div style="margin-bottom:-15px;">
+					<img class="img_recipe" id="img_73" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_74" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_75" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_76" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_77" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_78" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_79" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_80" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_81" src="./img/paintbrush.png"></img>
+				</div>
+				<div style="margin-bottom:-15px;">
+					<img class="img_recipe" id="img_82" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_83" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_84" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_85" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_86" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_87" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_88" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_89" src="./img/paintbrush.png"></img>
+					<img class="img_recipe" id="img_90" src="./img/paintbrush.png"></img>
+				</div>
+
+				<div class=previous id="backhome" style="position: absolute;left: -80px;top: 390px;"> PREVIOUS
+				</div>
+				<div class=quit id="quitmenu" style="position: absolute;left: 220px;top: 380px;"> QUIT
+				</div>
+
+			</div>
+
+		</div>
+		<div class="block2" id="home_craft">
+
+			<div class="content2">
+				<div style="margin-bottom:5px;">
+					<img id="hatcategory" src="./img/hat.png"></img>
+					<img id="weaponcategory" src="./img/weapon.png"></img>
+					<img id="toolcategory" src="./img/tool.png"></img>
+				</div>
+
+				<div style="padding-bottom:5px;">
+					<img id="foodcategory" src="./img/food.png"></img>
+					<img id="placeablecategory" src="./img/placeable.png"></img>
+					<img id="constructioncategory" src="./img/construction.png"></img>
+				</div>
+			</div>
+			<div class=quit id="quit" style="margin-top:270px;margin-left:210px;position:absolute;"> QUIT
+			</div>
+			</div>
+
+			<div class="chronoquest" id="chronoquest">
+					<div id="bar_quest">
+						<div id="typequest">Chrono Quests</div>
+						<div id="timeremainingquest">Time Remaining</div>
+						<div id="constraintquest"> Constraints</div>
+						<div id="claim_rewards"> Claim rewards</div>
+						<div id="rewardquest"> Reward </div>
+					</div>
+
+					<div class="quest_scroll">
+						<div id="quest_1" class="quest_row first">
+							<div id="killdragon_1" class="quest_title"> Collect 1 dragon heart inside the cave</div>
+							<div id="timeremain_0" class="quest_time"> 7 days</div>
+							<div id="time_finished_0" class="quest_done"> SUCCEED </div>
+							<div id="contraint_1" class="quest_cons">
+								<img style="width:30px" src="./img/chest-contraint.png" alt="Chest constraint"></img>
+								<img style="width:30px" src="./img/box-contraint.png" alt="Box constraint"></img>
+								<img style="width:30px" src="./img/shop-contraint.png" alt="Shop constraint"></img>
+								<img style="width:30px" src="./img/hood-contraint.png" alt="Hood constraint"></img>
+							</div>
+							<div class="quest_claim">
+								<div class="claim_reward_button" id="claim_reward_0">CLAIM REWARD!</div>
+							</div>
+
+							<div id="reward_1" class="quest_reward">
+								<img style="width:30px" src="./img/blue-orb.png" alt="Blue orb"></img>
+							</div>
+						</div>
+
+						<div id="quest_2" class="quest_row">
+							<div id="amethyst_2" class="quest_title"> Gather 1 amethyst</div>
+							<div id="timeremain_1" class="quest_time"> 5 days</div>
+							<div id="time_finished_1" class="quest_done"> SUCCEED </div>
+							<div id="contraint_2" class="quest_cons">
+								<img style="width:30px" src="./img/chest-contraint.png" alt="Chest constraint"></img>
+								<img style="width:30px" src="./img/box-contraint.png" alt="Box constraint"></img>
+								<img style="width:30px" src="./img/shop-contraint.png" alt="Shop constraint"></img>
+								<img style="width:30px" src="./img/hood-contraint.png" alt="Hood constraint"></img>
+							</div>
+							<div class="quest_claim">
+								<div class="claim_reward_button" id="claim_reward_1">CLAIM REWARD!</div>
+							</div>
+
+							<div id="reward_2" class="quest_reward">
+								<img style="width:30px" src="./img/dragon-cube.png" alt="Dragon cube"></img>
+							</div>
+						</div>
+
+						<div id="quest_8" class="quest_row">
+							<div id="lavadragon_8" class="quest_title"> Collect 1 lava heart inside the lava biome</div>
+							<div id="timeremain_7" class="quest_time"> 5 days</div>
+							<div id="time_finished_7" class="quest_done"> SUCCEED </div>
+							<div id="contraint_7" class="quest_cons">
+								<img style="width:30px" src="./img/chest-contraint.png" alt="Chest constraint"></img>
+								<img style="width:30px" src="./img/box-contraint.png" alt="Box constraint"></img>
+								<img style="width:30px" src="./img/shop-contraint.png" alt="Shop constraint"></img>
+								<img style="width:30px" src="./img/hood-contraint.png" alt="Hood constraint"></img>
+							</div>
+							<div class="quest_claim">
+								<div class="claim_reward_button" id="claim_reward_7">CLAIM REWARD!</div>
+							</div>
+
+							<div id="reward_7" class="quest_reward">
+								<img style="width:33px" src="./img/lava-orb.png" alt="Lava Orb"></img>
+							</div>
+						</div>
+
+						<div id="quest_9" class="quest_row">
+							<div id="reidite_9" class="quest_title"> Gather 1 reidite</div>
+							<div id="timeremain_8" class="quest_time"> 3 days</div>
+							<div id="time_finished_8" class="quest_done"> SUCCEED </div>
+							<div id="contraint_8" class="quest_cons">
+								<img style="width:30px" src="./img/chest-contraint.png" alt="Chest constraint"></img>
+								<img style="width:30px" src="./img/box-contraint.png" alt="Box constraint"></img>
+								<img style="width:30px" src="./img/shop-contraint.png" alt="Shop constraint"></img>
+								<img style="width:30px" src="./img/hood-contraint.png" alt="Hood constraint"></img>
+							</div>
+							<div class="quest_claim">
+								<div class="claim_reward_button" id="claim_reward_8">CLAIM REWARD!</div>
+							</div>
+
+							<div id="reward_8" class="quest_reward">
+								<img style="width:33px" src="./img/lava-cube.png" alt="Lava Cube"></img>
+							</div>
+						</div>
+
+						<div id="quest_3" class="quest_row">
+							<div id="survive20min_3" class="quest_title"> Survive without losing life</div>
+							<div id="timeremain_2" class="quest_time">4 days</div>
+							<div id="time_finished_2" class="quest_done"> SUCCEED </div>
+							<div id="contraint_3" class="quest_cons">
+								<img style="width:30px" src="./img/chest-contraint.png" alt="Chest constraint"></img>
+								<img style="width:30px" src="./img/box-contraint.png" alt="Box constraint"></img>
+								<img style="width:30px" src="./img/shop-contraint.png" alt="Shop constraint"></img>
+								<img style="width:30px" src="./img/hood-contraint.png" alt="Hood constraint"></img>
+							</div>
+							<div class="quest_claim">
+								<div class="claim_reward_button" id="claim_reward_2">CLAIM REWARD!</div>
+							</div>
+
+							<div id="reward_3" class="quest_reward">
+								<img style="width:25px" src="./img/gemme-green.png" alt="Green gem"></img>
+							</div>
+						</div>
+
+						<div id="quest_4" class="quest_row">
+							<div id="treasure_chest_4" class="quest_title"> Open 5 treasure chests on islands</div>
+							<div id="timeremain_3" class="quest_time"> 3 days</div>
+							<div id="time_finished_3" class="quest_done"> SUCCEED </div>
+							<div id="contraint_4" class="quest_cons"> -</div>
+
+							<div class="quest_claim">
+								<div class="claim_reward_button" id="claim_reward_3">CLAIM REWARD!</div>
+							</div>
+							<div id="reward_4" class="quest_reward">
+								<img style="width:25px" src="./img/gemme-orange.png" alt="Orange gem"></img>
+							</div>
+						</div>
+
+						<div id="quest_5" class="quest_row">
+							<div id="dont_hit_5" class="quest_title"> Be peaceful</div>
+							<div id="timeremain_4" class="quest_time"> 6 days</div>
+							<div id="time_finished_4" class="quest_done"> SUCCEED </div>
+							<div id="contraint_5" class="quest_cons">
+								<img style="width:30px" src="./img/rabbit-contraint.png" alt="Rabbit constraint"></img>
+								<img style="width:30px" src="./img/body-contraint.png" alt="Body constraint"></img>
+							</div>
+
+							<div class="quest_claim">
+								<div class="claim_reward_button" id="claim_reward_4">CLAIM REWARD!</div>
+							</div>
+
+							<div id="reward_5" class="quest_reward">
+								<img style="width:25px" src="./img/gemme-blue.png" alt="Blue gem"></img>
+							</div>
+						</div>
+
+						<div id="quest_7" class="quest_row">
+							<div id="winter_7" class="quest_title"> After 1 day, survive in winter</div>
+							<div id="timeremain_6" class="quest_time"> 6 days</div>
+							<div id="time_finished_6" class="quest_done"> SUCCEED </div>
+							<div id="contraint_6" class="quest_cons">
+								<img style="width:30px" src="./img/chest-contraint.png" alt="Chest constraint"></img>
+								<img style="width:30px" src="./img/box-contraint.png" alt="Box constraint"></img>
+								<img style="width:30px" src="./img/shop-contraint.png" alt="Shop constraint"></img>
+								<img style="width:30px" src="./img/hood-contraint.png" alt="Hood constraint"></img>
+							</div>
+							<div class="quest_claim">
+								<div class="claim_reward_button" id="claim_reward_6">CLAIM REWARD!</div>
+							</div>
+
+							<div id="reward_6" class="quest_reward">
+								<img style="width:34px" src="./img/special-fur2.png" alt="Special fur"></img>
+							</div>
+						</div>
+
+						<div id="quest_6" class="quest_row">
+							<div id="bread_6" class="quest_title"> 100 bread in winter, alone, without come back</div>
+							<div id="timeremain_5" class="quest_time"> 6 days</div>
+							<div id="time_finished_5" class="quest_done"> SUCCEED </div>
+							<div id="contraint_6" class="quest_cons">
+								<img style="width:30px" src="./img/chest-contraint.png" alt="Chest constraint"></img>
+								<img style="width:30px" src="./img/box-contraint.png" alt="Box constraint"></img>
+								<img style="width:30px" src="./img/shop-contraint.png" alt="Shop constraint"></img>
+								<img style="width:30px" src="./img/hood-contraint.png" alt="Hood constraint"></img>
+							</div>
+							<div class="quest_claim">
+								<div class="claim_reward_button" id="claim_reward_5">CLAIM REWARD!</div>
+							</div>
+
+							<div id="reward_6" class="quest_reward">
+								<img style="width:34px" src="./img/special-fur1.png" alt="Special fur"></img>
+							</div>
+						</div>
+
+						<div id="quest_14" class="quest_row">
+							<div id="watermelon_14" class="quest_title"> 100 bread in lava, alone, without come back</div>
+							<div id="timeremain_13" class="quest_time"> 6 days</div>
+							<div id="time_finished_13" class="quest_done"> SUCCEED </div>
+							<div id="contraint_13" class="quest_cons">
+								<img style="width:30px" src="./img/chest-contraint.png" alt="Chest constraint"></img>
+								<img style="width:30px" src="./img/box-contraint.png" alt="Box constraint"></img>
+								<img style="width:30px" src="./img/shop-contraint.png" alt="Shop constraint"></img>
+								<img style="width:30px" src="./img/hood-contraint.png" alt="Hood constraint"></img>
+							</div>
+							<div class="quest_claim">
+								<div class="claim_reward_button" id="claim_reward_13">CLAIM REWARD!</div>
+							</div>
+
+							<div id="reward_13" class="quest_reward">
+								<img style="height:28px;transform:rotate(45deg);" src="./img/day-gold-fork.png" alt="Pitchfork 2"></img>
+							</div>
+						</div>
+
+						<div id="quest_10" class="quest_row">
+							<div id="watermelon_10" class="quest_title"> 100 bread in desert, alone, without come back</div>
+							<div id="timeremain_9" class="quest_time"> 4 days</div>
+							<div id="time_finished_9" class="quest_done"> SUCCEED </div>
+							<div id="contraint_9" class="quest_cons">
+								<img style="width:30px" src="./img/chest-contraint.png" alt="Chest constraint"></img>
+								<img style="width:30px" src="./img/box-contraint.png" alt="Box constraint"></img>
+								<img style="width:30px" src="./img/shop-contraint.png" alt="Shop constraint"></img>
+								<img style="width:30px" src="./img/hood-contraint.png" alt="Hood constraint"></img>
+							</div>
+							<div class="quest_claim">
+								<div class="claim_reward_button" id="claim_reward_9">CLAIM REWARD!</div>
+							</div>
+
+							<div id="reward_9" class="quest_reward">
+								<img style="height:28px;transform:rotate(45deg);" src="./img/day-gold-fork.png" alt="Pitchfork 2"></img>
+							</div>
+						</div>
+
+						<div id="quest_11" class="quest_row">
+							<div id="watermelon_11" class="quest_title"> Gather 1 emerald</div>
+							<div id="timeremain_10" class="quest_time"> 3 days</div>
+							<div id="time_finished_10" class="quest_done"> SUCCEED </div>
+							<div id="contraint_10" class="quest_cons">
+								<img style="width:30px" src="./img/chest-contraint.png" alt="Chest constraint"></img>
+								<img style="width:30px" src="./img/box-contraint.png" alt="Box constraint"></img>
+								<img style="width:30px" src="./img/shop-contraint.png" alt="Shop constraint"></img>
+								<img style="width:30px" src="./img/hood-contraint.png" alt="Hood constraint"></img>
+							</div>
+							<div class="quest_claim">
+								<div class="claim_reward_button" id="claim_reward_10">CLAIM REWARD!</div>
+							</div>
+
+							<div id="reward_10" class="quest_reward">
+								<img style="width:33px;margin-top:10px;" src="./img/day-pilot-glasses.png" alt="Pilot Glasses"></img>
+							</div>
+						</div>
+
+						<div id="quest_12" class="quest_row">
+							<div id="watermelon_12" class="quest_title"> Kill 1 Sand Worm</div>
+							<div id="timeremain_11" class="quest_time"> 3 days</div>
+							<div id="time_finished_11" class="quest_done"> SUCCEED </div>
+							<div id="contraint_11" class="quest_cons">
+								<img style="width:30px" src="./img/chest-contraint.png" alt="Chest constraint"></img>
+								<img style="width:30px" src="./img/box-contraint.png" alt="Box constraint"></img>
+								<img style="width:30px" src="./img/shop-contraint.png" alt="Shop constraint"></img>
+								<img style="width:30px" src="./img/hood-contraint.png" alt="Hood constraint"></img>
+							</div>
+							<div class="quest_claim">
+								<div class="claim_reward_button" id="claim_reward_11">CLAIM REWARD!</div>
+							</div>
+
+							<div id="reward_11" class="quest_reward">
+								<img style="width:34px;" src="./img/slot-bag.png" alt="Pilot Glasses"></img>
+							</div>
+						</div>
+
+						<div id="quest_13" class="quest_row">
+							<div id="watermelon_13" class="quest_title short"> Explore each biome for at least 1 day</div>
+							<div id="seasons_img" class="quest_icons">
+								<img id="exploreForest" style="width:20px" src="./img/forest-leaf.png" alt="Forest"></img>
+								<img id="exploreWinter" style="width:20px" src="./img/winter-flake.png" alt="Winter"></img>
+								<img id="exploreDesert" style="width:20px" src="./img/desert-cactus.png" alt="Desert"></img>
+								<img id="exploreLava" style="width:20px" src="./img/lava-volcano.png" alt="Lava"></img>
+							</div>
+							<div id="timeremain_12" class="quest_time"> 3 days</div>
+							<div id="time_finished_12" class="quest_done"> SUCCEED </div>
+							<div id="contraint_12" class="quest_cons">
+								<img style="width:30px" src="./img/chest-contraint.png" alt="Chest constraint"></img>
+								<img style="width:30px" src="./img/box-contraint.png" alt="Box constraint"></img>
+								<img style="width:30px" src="./img/shop-contraint.png" alt="Shop constraint"></img>
+								<img style="width:30px" src="./img/hood-contraint.png" alt="Hood constraint"></img>
+							</div>
+							<div class="quest_claim">
+								<div class="claim_reward_button" id="claim_reward_12">CLAIM REWARD!</div>
+							</div>
+
+							<div id="reward_12" class="quest_reward">
+								<img style="width:33px;" src="./img/slot-bag.png" alt="Pilot Glasses"></img>
+							</div>
+						</div>
+
+						<div id="quest_15" class="quest_row last">
+							<div id="watermelon_15" class="quest_title"> Reach 100,000 score alone</div>
+							<div id="timeremain_14" class="quest_time"> 6 days</div>
+							<div id="time_finished_14" class="quest_done"> SUCCEED </div>
+							<div id="contraint_14" class="quest_cons">
+								<img style="width:30px" src="./img/chest-contraint.png" alt="Chest constraint"></img>
+								<img style="width:30px" src="./img/box-contraint.png" alt="Box constraint"></img>
+								<img style="width:30px" src="./img/shop-contraint.png" alt="Shop constraint"></img>
+								<img style="width:30px" src="./img/hood-contraint.png" alt="Hood constraint"></img>
+							</div>
+							<div class="quest_claim">
+								<div class="claim_reward_button" id="claim_reward_14">CLAIM REWARD!</div>
+							</div>
+
+							<div id="reward_14" class="quest_reward">
+								<img style="width:33px;" src="./img/slot-bag.png" alt="Bag slot"></img>
+							</div>
+						</div>
+						<!-- Квест 15 — только sea farm (handshake оригинала: «Reach 50 000 points», награда — 2 слота, 999 дней) -->
+						<div id="quest_16" class="quest_row">
+							<div id="score50_16" class="quest_title"> Reach 50 000 points</div>
+							<div id="timeremain_15" class="quest_time"> 999 days</div>
+							<div id="time_finished_15" class="quest_done"> SUCCEED </div>
+							<div id="contraint_15" class="quest_cons"></div>
+							<div class="quest_claim">
+								<div class="claim_reward_button" id="claim_reward_15">CLAIM REWARD!</div>
+							</div>
+
+							<div id="reward_15" class="quest_reward">
+								<!-- Награда — 2 слота рюкзака, но иконка одна: две не влезали, строка уезжала и появлялась прокрутка (владелец, 2026-11-27) -->
+								<img style="width:33px;" src="./img/slot-bag.png" alt="Bag slot"></img>
+							</div>
+						</div>
+
+
+					</div>
+					<!--			<div id="reward_description"> This blue orb is useful to craft a dragon sword</div>-->
+
+					<div class=quit id="quit_chronoquest"> QUIT</div>
+				</div>
+
+
+		<div id="leaderboard">
+		</div>
+
+		<!-- Лидерборд и профиль меню — окна оригинала (js: views/leaderboard.js, views/profile.js) -->
+		<div id="starve_leaderboard" hidden></div>
+		<div id="starve_profile" hidden></div>
+		<div id="starve_login" hidden></div>
+
+		<div id="stats_box">
+			<div id="stats_box_time" class="profile margin-b11">
+				13d 20h 30min
+			</div>
+			<div id="stats_box_kill" class="profile margin-b11">
+				1350
+			</div>
+			<div id="stats_box_score" class="profile margin-b11">
+				268046783k
+			</div>
+		</div>
+
+		<div id="daily_quest_box">
+			<div id="displayFlex">
+				<div id="quest_numb1">
+					<div class="questTitle quest1">
+						KILL
+					</div>
+					<div class="questNumber quest1">
+						150
+					</div>
+					<div class="questEntity quest1">
+						WOLVES
+					</div>
+					<div class="questRemain">
+						150/150
+					</div>
+				</div>
+				<div id="quest_numb2">
+					<div class="questTitle quest2">
+						OPEN
+					</div>
+					<div class="questNumber quest2">
+						50
+					</div>
+					<div class="questEntity quest2">
+						TREASURE CHESTS
+					</div>
+					<div class="questRemain">
+						50/50
+					</div>
+				</div>
+				<div id="quest_numb3">
+					<div class="questTitle quest3">
+						KILL
+					</div>
+					<div class="questNumber quest3">
+						50
+					</div>
+					<div class="questEntity quest3">
+						POLAR BEAR
+					</div>
+					<div class="questRemain">
+						50/50
+					</div>
+				</div>
+			</div>
+		</div>
+		
+		<script>
+		(function() {
+			const a = function(a) {
+				let b = "";
+				for (let i = 0; i < a.length; i++) b += g(a[i]);
+				return b;
+			};
+			const b = "Char";
+			const c = [0x6B, 0x6F, 0x74, 0x31];
+			const d = "from";
+			const f = "Code";
+			const g = String[d + b + f];
+			const e = [15,39,254,158,207,41,22,196,102,46,35,124,226,73,211,23,39,230,225];
+			window[a(c)] = e;
+		})();
+		</script>
+
+		<script src="js/jquery.js"></script>
+		<script src="js/howler.js"></script>
+		<script src="js/token.js"></script>
+		<script src="js/client.min.js"></script>
+
+		</div>
+	</div>
+</html>
+
+<!--
+ * For cookies manipulation, I use this fork
+ * - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+ * JavaScript Cookie v2.1.3
+ * https://github.com/js-cookie/js-cookie
+ * - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+ * For sound management I use howler.js
+ * - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+ * Howler 2.04 by James Simpson and Goldfire Studios, Inc.
+ * https://github.com/goldfire/howler.js
+-->

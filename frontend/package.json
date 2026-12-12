@@ -1,0 +1,11 @@
+{
+  "name": "starve2-client-build",
+  "private": true,
+  "description": "Сборка клиента: node build.js (static/js/client.js + минифицированный client.min.js)",
+  "scripts": {
+    "build": "node build.js"
+  },
+  "devDependencies": {
+    "terser": "5.37.0"
+  }
+}

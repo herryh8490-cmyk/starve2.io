@@ -1,0 +1,1478 @@
+/* Homepage profile: native settings frame and palette, with original account
+   action sprites, profile mode tabs, currency and accessory artwork. */
+.starve-profile {
+  position:fixed;
+  z-index:90;
+  top:116px;
+  left:50%;
+  width:min(720px,calc(100vw - 36px));
+  transform:translateX(-50%);
+  background:#3A2A0D;
+  border:6px solid #513810;
+  border-radius:14px;
+  box-shadow:-5px 6px 0 #302009;
+  box-sizing:border-box;
+  padding-top:0;
+  color:#fff;
+  font:normal 20px/1.3 "Baloo Paaji","Baloo Paaji 2","Trebuchet MS",sans-serif;
+  text-shadow:0 2px 0 #281806;
+  text-align:left;
+  color-scheme:dark;
+  cursor:url(../img/cursor0.png),auto;
+}
+
+.starve-profile[hidden] {
+  display:none!important;
+}
+
+.starve-profile *,.starve-profile *::before,.starve-profile *::after {
+  box-sizing:border-box;
+}
+
+.starve-profile h1,.starve-profile h2,.starve-profile h3,.starve-profile p {
+  margin:0;
+  padding:0;
+  font-weight:normal;
+}
+
+.starve-profile b {
+  font-weight:normal;
+}
+
+.starve-profile button,.starve-profile select {
+  font:inherit;
+  color:inherit;
+  text-shadow:inherit;
+  cursor:url(../img/cursor1.png),pointer;
+}
+
+.starve-profile button {
+  touch-action:manipulation;
+}
+
+.starve-profile button:focus-visible,.starve-profile select:focus-visible {
+  outline:3px solid #E3B05A;
+  outline-offset:3px;
+}
+
+.sp-sprite {
+  position:relative;
+  display:block;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
+
+.sp-sprite img {
+  display:none;
+  width:100%;
+  height:100%;
+  object-fit:fill;
+}
+
+.sp-sprite .sp-sprite-out {
+  display:block;
+}
+
+.starve-profile button:hover .sp-sprite-out,
+.starve-profile button:focus-visible .sp-sprite-out {
+  display:none;
+}
+
+.starve-profile button:hover .sp-sprite-in,
+.starve-profile button:focus-visible .sp-sprite-in {
+  display:block;
+}
+
+.starve-profile button:active .sp-sprite-out,
+.starve-profile button:active .sp-sprite-in,
+.starve-profile button[aria-pressed="true"] .sp-sprite-out,
+.starve-profile button[aria-pressed="true"] .sp-sprite-in {
+  display:none;
+}
+
+.starve-profile button:active .sp-sprite-click,
+.starve-profile button[aria-pressed="true"] .sp-sprite-click {
+  display:block;
+}
+
+.sp-body {
+  max-height:calc(100dvh - 168px);
+  overflow-y:auto;
+  overflow-x:hidden;
+  padding:22px 24px 16px;
+  scrollbar-width:thin;
+  scrollbar-color:#805819 #513810;
+}
+
+.sp-body::-webkit-scrollbar {
+  width:12px;
+}
+
+.sp-body::-webkit-scrollbar-track {
+  background:#513810;
+  border-radius:50px;
+}
+
+.sp-body::-webkit-scrollbar-thumb {
+  background:#805819;
+  border:3px solid #513810;
+  border-radius:50px;
+}
+
+.sp-identity {
+  display:flex;
+  gap:18px;
+  align-items:center;
+  padding:0 0 18px;
+}
+
+.sp-portrait {
+  --sp-avatar-size:110px;
+  --sp-avatar-rim:4px;
+  --sp-avatar-unit:calc(var(--sp-avatar-size) / var(--sp-avatar-crop-width));
+  position:relative;
+  isolation:isolate;
+  width:var(--sp-avatar-size);
+  height:calc(var(--sp-avatar-crop-height) * var(--sp-avatar-unit));
+  flex:0 0 var(--sp-avatar-size);
+  margin:4px 14px 35px 4px;
+}
+
+/* The rim shares the PNG's circle center and scale. Clipping at the sprite's
+   top/left edges preserves the original cropped-circle silhouette exactly. */
+.sp-portrait::before,.sp-portrait::after {
+  content:"";
+  position:absolute;
+  inset:calc(-1 * var(--sp-avatar-rim));
+  z-index:0;
+  clip-path:circle(calc(var(--sp-avatar-radius) * var(--sp-avatar-unit) + var(--sp-avatar-rim)) at calc(var(--sp-avatar-center-x) * var(--sp-avatar-unit) + var(--sp-avatar-rim)) calc(var(--sp-avatar-center-y) * var(--sp-avatar-unit) + var(--sp-avatar-rim)));
+}
+
+.sp-portrait::before {
+  background:#302009;
+  transform:translateY(5px);
+}
+
+.sp-portrait::after {
+  background:#755219;
+}
+
+.sp-portrait>img {
+  position:absolute;
+  z-index:1;
+  top:0;
+  left:0;
+  display:block;
+  width:calc(var(--sp-avatar-source-width) * var(--sp-avatar-unit));
+  height:auto;
+  max-width:none;
+}
+
+.sp-level {
+  position:absolute;
+  z-index:2;
+  bottom:-35px;
+  left:50%;
+  transform:translateX(-50%);
+  min-width:78px;
+  padding:2px 10px 0;
+  border:3px solid #755219;
+  border-radius:7px;
+  background:#513810;
+  box-shadow:0 4px 0 #302009;
+  text-align:center;
+  white-space:nowrap;
+  color:#E3B05A;
+  font-size:15px;
+  line-height:22px;
+}
+
+.sp-player {
+  flex:1;
+  min-width:0;
+}
+
+.sp-name-row {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom:8px;
+  padding:3px 5px 3px 9px;
+  background:#241A08;
+  border:3px solid #513810;
+  border-radius:5px;
+}
+
+.sp-player h2 {
+  flex:1;
+  min-width:0;
+  font-size:27px;
+  line-height:1.3;
+  overflow-wrap:anywhere;
+}
+
+.sp-name-input {
+  flex:1;
+  min-width:0;
+  height:35px;
+  padding:0 8px;
+  border:2px solid #755219;
+  border-radius:5px;
+  background:#50380F;
+  color:#fff;
+  font:inherit;
+  font-size:22px;
+  text-shadow:inherit;
+}
+
+.sp-name-input:focus-visible {
+  outline:3px solid #E3B05A;
+  outline-offset:1px;
+}
+
+.sp-progress-caption {
+  display:flex;
+  justify-content:space-between;
+  color:#B38A45;
+  font-size:12px;
+}
+
+.sp-progress {
+  height:14px;
+  margin:4px 0 5px;
+  background:#241A08;
+  border:3px solid #513810;
+  border-radius:7px;
+  overflow:hidden;
+}
+
+.sp-progress>div {
+  height:100%;
+  border-radius:4px;
+  background:#B56D18;
+}
+
+.sp-player .sp-xp-note {
+  color:#B38A45;
+  font-size:11px;
+}
+
+.sp-wallet {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:10px;
+  background:#2C2009;
+  border:3px solid #513810;
+  border-radius:7px;
+}
+
+.sp-wallet img {
+  width:56px;
+  height:38px;
+  object-fit:contain;
+}
+
+.sp-wallet b {
+  display:block;
+  color:#FFE17A;
+  font-size:26px;
+  line-height:1.2;
+}
+
+.sp-wallet span {
+  display:block;
+  color:#B38A45;
+  font-size:10px;
+  white-space:nowrap;
+}
+
+.sp-section-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin:4px 0 13px;
+}
+
+.sp-section-heading>div {
+  flex:1;
+  min-width:0;
+}
+
+.sp-section-heading h3 {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:15px;
+  letter-spacing:2px;
+  color:#E3B05A;
+}
+
+.sp-section-heading h3::after {
+  content:"";
+  flex:1;
+  height:2px;
+  background:#513810;
+  border-radius:2px;
+}
+
+.sp-section-heading p {
+  color:#B38A45;
+  font-size:12px;
+  margin-top:3px;
+}
+
+.sp-season-label {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  font-size:12px;
+  color:#B38A45;
+}
+
+.sp-season-label select {
+  border:2px solid #755219;
+  background:#50380F;
+  border-radius:7px;
+  box-shadow:0 4px #302009;
+  padding:4px 9px;
+  color:#fff;
+  font-size:14px;
+  max-width:190px;
+}
+
+.sp-modes {
+  display:grid;
+  grid-template-columns:460fr repeat(4,222fr);
+  gap:7px;
+  margin-bottom:13px;
+}
+
+.sp-mode {
+  min-width:0;
+  width:100%;
+  aspect-ratio:222 / 68;
+  border:0;
+  padding:0;
+  background:transparent;
+}
+
+.sp-mode[data-mode="-1"] {
+  aspect-ratio:460 / 68;
+}
+
+.sp-stats {
+  display:grid;
+  grid-template-columns:1fr 1fr 1.15fr;
+  gap:8px;
+  padding:2px 0 17px;
+}
+
+.sp-stat {
+  min-width:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  background:#2C2009;
+  border:3px solid #513810;
+  border-radius:5px;
+  padding:10px 8px;
+}
+
+.sp-stat div {
+  min-width:0;
+}
+
+.sp-stat span {
+  color:#B38A45;
+  display:block;
+  font-size:12px;
+}
+
+.sp-stat b {
+  display:block;
+  color:#fff;
+  font-size:clamp(19px,2vw,24px);
+  line-height:1.4;
+  overflow-wrap:anywhere;
+}
+
+.sp-badges {
+  margin-top:5px;
+}
+
+.sp-count {
+  color:#B38A45;
+  font-size:13px;
+  letter-spacing:0;
+}
+
+.sp-text-button {
+  border:2px solid #755219;
+  border-radius:7px;
+  background:transparent;
+  box-shadow:0 5px #302009;
+  font-size:12px!important;
+  padding:5px 10px 3px;
+}
+
+.sp-text-button:hover {
+  background:#755219;
+}
+
+.sp-badge-grid {
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:9px;
+  padding:0 0 5px;
+  max-height:232px;
+  overflow-y:auto;
+}
+
+.sp-badge {
+  position:relative;
+  min-height:102px;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  border:3px solid #513810;
+  border-radius:5px;
+  background:#241A08;
+  box-shadow:0 4px #302009;
+  padding:8px 4px 6px;
+  text-align:center;
+}
+
+.sp-badge .sp-badge-art,.sp-reward .sp-badge-art,.sp-reward-preview .sp-badge-art {
+  position:relative;
+  display:block;
+  width:58px;
+  height:42px;
+  margin:0 0 5px;
+  overflow:hidden;
+}
+
+.sp-badge-art img {
+  position:absolute;
+  width:56px;
+  height:auto;
+  top:3px;
+  left:1px;
+}
+
+.sp-badge-art.is-level img {
+  width:66px;
+  top:-16px;
+  left:-4px;
+}
+
+.sp-badge b {
+  font-size:12px;
+  line-height:1.3;
+}
+
+.sp-badge>span:not(.sp-badge-art) {
+  color:#8E6A30;
+  font-size:8px;
+  margin-top:5px;
+}
+
+.sp-badge:hover,.sp-badge[aria-pressed="true"] {
+  background:#4A340F;
+  border-color:#755219;
+}
+
+.sp-badge.is-equipped {
+  background:#513810;
+  border-color:#D4A31B;
+}
+
+.sp-equipped-mark {
+  position:absolute;
+  top:4px;
+  right:4px;
+  width:12px;
+  height:12px;
+  object-fit:contain;
+}
+
+.sp-badge.is-equipped>span:not(.sp-badge-art) {
+  color:#E3B05A;
+}
+
+.sp-badge-detail {
+  color:#B38A45;
+  font-size:11px;
+  margin-top:8px;
+  min-height:29px;
+}
+
+.sp-badge-empty {
+  grid-column:1/-1;
+  padding:22px 14px!important;
+  color:#B38A45;
+  border:3px solid #513810;
+  background:#2C2009;
+  border-radius:9px;
+  font-size:14px;
+}
+
+.sp-footer {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding-top:12px;
+  border-top:2px solid #513810;
+  margin-top:9px;
+}
+
+.sp-account-id {
+  min-width:0;
+}
+
+.sp-account-id>span {
+  display:block;
+  font-size:10px;
+  letter-spacing:1.3px;
+  color:#B38A45;
+}
+
+.sp-account-id b {
+  display:block;
+  font-size:12px;
+  color:#E3B05A;
+  overflow-wrap:anywhere;
+  max-width:240px;
+}
+
+.sp-id-row {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-top:2px;
+}
+
+.sp-actions {
+  display:flex;
+  gap:15px;
+}
+
+.sp-icon-action {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+  min-width:50px;
+  border:0;
+  padding:0;
+  background:transparent;
+}
+
+.sp-icon-action .sp-sprite {
+  width:44px;
+  height:40px;
+}
+
+.sp-action-label {
+  color:#C49650;
+  font-size:11px;
+  line-height:1.3;
+}
+
+.sp-icon-action:hover .sp-action-label {
+  color:#fff;
+}
+
+.sp-inline-action {
+  flex:0 0 36px;
+  min-width:36px;
+  padding:0;
+}
+
+.sp-inline-action .sp-sprite {
+  width:36px;
+  height:33px;
+}
+
+.sp-inline-action .sp-action-label {
+  display:none;
+}
+
+.starve-profile:focus {
+  outline:none;
+}
+
+.sp-status {
+  min-height:15px;
+  margin-top:8px;
+  color:#E3B05A;
+  font-size:11px;
+  text-align:center;
+}
+
+.sp-status:empty {
+  display:none;
+}
+
+/* Level rewards reuse the settings palette, inset slots and native item art. */
+.sp-progression {
+  margin:2px 0 20px;
+}
+
+.sp-road-controls {
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+
+.sp-road-controls .sp-text-button {
+  min-height:29px;
+  padding:4px 8px 2px;
+  font-size:10px!important;
+  white-space:nowrap;
+}
+
+.sp-road-controls .sp-road-arrow {
+  width:28px;
+  padding:4px 7px 3px;
+}
+
+.sp-road-arrow img {
+  display:block;
+  width:9px;
+  height:18px;
+  margin:auto;
+}
+
+.sp-road-arrow:disabled {
+  opacity:.35;
+  cursor:default;
+  background:transparent;
+}
+
+.sp-reward-scroller {
+  overflow-x:auto;
+  overflow-y:hidden;
+  scrollbar-width:thin;
+  scrollbar-color:#805819 #513810;
+  overscroll-behavior-x:contain;
+  padding-bottom:8px;
+}
+
+.sp-reward-scroller::-webkit-scrollbar {
+  height:9px;
+}
+
+.sp-reward-scroller::-webkit-scrollbar-track {
+  background:#513810;
+  border-radius:7px;
+}
+
+.sp-reward-scroller::-webkit-scrollbar-thumb {
+  background:#805819;
+  border:2px solid #513810;
+  border-radius:7px;
+}
+
+.sp-reward-track {
+  position:relative;
+  width:1528px;
+  height:139px;
+  padding:0 56px;
+}
+
+.sp-reward-plot {
+  position:relative;
+  height:100%;
+}
+
+.sp-reward-rail {
+  position:absolute;
+  left:0;
+  right:0;
+  top:36px;
+  height:9px;
+  border:2px solid #513810;
+  border-radius:5px;
+  background:#241A08;
+  box-shadow:0 3px #302009;
+}
+
+.sp-reward-rail>div {
+  height:100%;
+  background:#B56D18;
+  border-radius:3px;
+}
+
+.sp-road-current {
+  position:absolute;
+  top:0;
+  transform:translateX(-50%);
+  padding:3px 7px 1px;
+  border:2px solid #755219;
+  border-radius:6px;
+  box-shadow:0 3px #302009;
+  background:#B56D18;
+  color:#fff;
+  font-size:12px;
+  line-height:18px;
+  white-space:nowrap;
+}
+
+.sp-road-current::after {
+  content:"";
+  position:absolute;
+  bottom:-8px;
+  left:calc(50% - 6px);
+  border:6px solid transparent;
+  border-bottom:0;
+  border-top-color:#755219;
+}
+
+.sp-reward,.sp-road-origin {
+  position:absolute;
+  top:31px;
+  width:86px;
+  transform:translateX(-50%);
+  text-align:center;
+}
+
+.sp-reward {
+  border:0;
+  padding:0;
+  background:transparent;
+}
+
+.sp-reward-node {
+  display:block;
+  width:18px;
+  height:18px;
+  margin:0 auto 7px;
+  border:3px solid #755219;
+  border-radius:50%;
+  background:#241A08;
+  box-shadow:0 3px #302009;
+}
+
+.sp-road-origin .sp-reward-node,.sp-reward.is-reached .sp-reward-node {
+  background:#B56D18;
+  border-color:#A27A3A;
+}
+
+.sp-reward.is-next .sp-reward-node {
+  border-color:#E3B05A;
+}
+
+.sp-reward .sp-badge-art {
+  margin:0 auto 3px;
+  border-radius:5px;
+}
+
+.sp-reward:not(.is-reached) .sp-badge-art img {
+  opacity:.55;
+}
+
+.sp-reward:hover .sp-badge-art,.sp-reward[aria-pressed="true"] .sp-badge-art {
+  background:#513810;
+  box-shadow:inset 0 0 0 2px #755219;
+}
+
+.sp-reward:hover .sp-badge-art img,.sp-reward[aria-pressed="true"] .sp-badge-art img {
+  opacity:1;
+}
+
+.sp-reward b,.sp-road-origin b {
+  display:block;
+  font-size:12px;
+  line-height:17px;
+  color:#C49650;
+}
+
+.sp-reward.is-reached b,.sp-reward[aria-pressed="true"] b {
+  color:#fff;
+}
+
+.sp-reward small,.sp-road-origin small {
+  display:block;
+  margin-top:2px;
+  font-size:9px;
+  line-height:12px;
+  color:#B38A45;
+}
+
+.sp-reward.is-next small {
+  color:#E3B05A;
+}
+
+.sp-road-origin {
+  left:0;
+}
+
+.sp-road-origin b {
+  margin-top:48px;
+}
+
+.sp-badge-art.is-perk img {
+  top:0;
+  left:8px;
+  width:42px;
+  height:42px;
+  object-fit:contain;
+}
+
+.sp-reward-details {
+  display:grid;
+  grid-template-columns:1fr 1.1fr;
+  gap:8px;
+  margin-top:9px;
+}
+
+.sp-reward-preview,.sp-building-perk {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+  padding:9px;
+  border:3px solid #513810;
+  border-radius:5px;
+  background:#2C2009;
+}
+
+.sp-reward-preview .sp-badge-art {
+  flex:0 0 58px;
+  margin:0;
+}
+
+.sp-reward-details b {
+  display:block;
+  font-size:13px;
+  line-height:1.3;
+  color:#E3B05A;
+}
+
+.sp-reward-details div>span {
+  display:block;
+  color:#B38A45;
+  font-size:11px;
+  line-height:1.4;
+  margin-top:3px;
+}
+
+.sp-reward-details strong {
+  color:#fff;
+  font-weight:normal;
+}
+
+.sp-reward-details small {
+  display:block;
+  margin-top:5px;
+  font-size:9px;
+  line-height:1.4;
+  color:#B38A45;
+}
+
+.sp-building-perk>img {
+  flex:0 0 42px;
+  width:42px;
+  height:42px;
+  object-fit:contain;
+  opacity:.6;
+}
+
+.sp-building-perk.is-unlocked {
+  border-color:#755219;
+}
+
+.sp-building-perk.is-unlocked>img {
+  opacity:1;
+}
+
+.sp-building-perk.is-unlocked small {
+  color:#E3B05A;
+}
+
+@media(max-width:640px) {
+  .sp-progression .sp-section-heading {
+    align-items:flex-start;
+    gap:8px;
+  }
+
+  .sp-road-controls {
+    gap:4px;
+  }
+
+  .sp-road-controls .sp-text-button {
+    padding-left:6px;
+    padding-right:6px;
+    font-size:9px!important;
+  }
+
+  .sp-road-controls .sp-road-arrow {
+    width:25px;
+  }
+
+  .sp-reward-details {
+    grid-template-columns:1fr;
+  }
+}
+
+@media(max-width:900px) and (min-width:641px) {
+  .starve-profile {
+    left:calc(50% + 65px);
+    width:min(700px,calc(100vw - 170px));
+  }
+
+  .sp-body {
+    padding-left:17px;
+    padding-right:17px;
+  }
+
+  .sp-identity {
+    gap:12px;
+  }
+
+  .sp-wallet {
+    padding:7px;
+    gap:5px;
+  }
+
+  .sp-wallet img {
+    width:42px;
+    height:29px;
+  }
+
+  .sp-wallet b {
+    font-size:19px;
+  }
+
+  .sp-player h2 {
+    font-size:25px;
+  }
+
+  .sp-modes {
+    gap:6px;
+  }
+
+  .sp-badge-grid {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+
+}
+
+@media(max-width:640px) {
+  .starve-profile {
+    top:102px;
+    width:calc(100vw - 24px);
+    border-width:5px;
+    padding-top:0;
+  }
+
+  .sp-body {
+    padding:18px 14px 14px;
+    max-height:calc(100dvh - 155px);
+  }
+
+  .sp-identity {
+    gap:11px;
+    padding-right:0;
+    padding-bottom:20px;
+    row-gap:12px;
+    flex-wrap:wrap;
+  }
+
+  .sp-portrait {
+    --sp-avatar-size:86px;
+    --sp-avatar-rim:3px;
+    margin-right:12px;
+  }
+
+  .sp-level {
+    min-width:68px;
+    padding-left:6px;
+    padding-right:6px;
+    font-size:13px;
+  }
+
+  .sp-player h2 {
+    font-size:25px;
+  }
+
+  .sp-wallet {
+    width:100%;
+    padding:6px 10px;
+    justify-content:center;
+  }
+
+  .sp-wallet img {
+    width:42px;
+    height:29px;
+  }
+
+  .sp-wallet div {
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+
+  .sp-wallet b {
+    font-size:18px;
+  }
+
+  .sp-stats {
+    gap:10px;
+  }
+
+  .sp-stat {
+    flex-direction:column;
+    text-align:center;
+    gap:5px;
+  }
+
+  .sp-stat b {
+    font-size:18px;
+  }
+
+  .sp-stat span {
+    font-size:11px;
+  }
+
+  .sp-modes {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:5px;
+  }
+
+  .sp-mode[data-mode="-1"] {
+    grid-column:1/-1;
+  }
+
+  .sp-badge-grid {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+
+  .sp-season-label {
+    font-size:0;
+    gap:0;
+  }
+
+  .sp-season-label select {
+    font-size:12px;
+    max-width:155px;
+  }
+
+  .sp-section-heading h3 {
+    font-size:13px;
+  }
+
+  .sp-footer {
+    align-items:center;
+  }
+
+  .sp-actions {
+    justify-content:center;
+    gap:26px;
+  }
+
+
+  .sp-account-id b {
+    max-width:none;
+  }
+
+}
+
+/* Импорт с оригинала (наше, в окне оригинала его нет): панель под подвалом, в палитре окна */
+.sp-import-open[hidden],.sp-import[hidden] {
+  display:none!important;
+}
+
+.sp-import-open {
+  align-self:center;
+}
+
+.sp-import {
+  margin-top:10px;
+  padding:12px 14px;
+  background:#2C2009;
+  border-radius:9px;
+  font-size:13px;
+}
+
+.starve-profile .sp-import h3 {
+  margin-bottom:6px;
+  color:#E3B05A;
+  font-size:15px;
+}
+
+.sp-import ol {
+  margin:0 0 6px;
+  padding-left:20px;
+}
+
+.sp-import li b {
+  color:#E3B05A;
+}
+
+/* Закладка для импорта (букмарклет): тащат на панель закладок — пунктирная рамка, курсор «взять» */
+.sp-import-bookmarklet {
+  display:inline-block;
+  margin:2px 0;
+  padding:3px 10px 1px;
+  border:2px dashed #E3B05A;
+  border-radius:7px;
+  background:#3A2A0D;
+  color:#fff;
+  font-weight:bold;
+  text-decoration:none;
+  cursor:grab;
+}
+
+.sp-import-bookmarklet:hover {
+  background:#4A3611;
+}
+
+.sp-import-bookmarklet:active {
+  cursor:grabbing;
+}
+
+/* Нажали закладку здесь, а не на starve.io — подсказка прямо под кнопкой */
+.sp-import-hint {
+  display:block;
+  margin:4px 0 2px;
+  color:#E3B05A;
+  font-size:11px;
+}
+
+.sp-import-hint[hidden] {
+  display:none;
+}
+
+/* Перенос аккаунта по-русски (profile.js, класс sp-ru): у Baloo Paaji нет кириллицы — кириллица шла запасным шрифтом, а
+   латиница («STARVE.IO») — Baloo, разного размера (владелец, 2026-11-27). Русский блок — целиком одним шрифтом с
+   кириллицей: Nunito (Google Fonts, index.html); жирность — как у Baloo, он сам по себе тяжёлый. При том же font-size
+   Nunito крупнее Baloo (заглавные на кнопке 8.3 px против 7 у LOGIN & PASSWORD; владелец: «чуть уменьшить») —
+   font-size-adjust 0.44 (у Nunito своё 0.484: x-height 484 / 1000) уменьшает шрифт на ~9%, размеры элементов не трогает */
+.starve-profile .sp-ru,.starve-profile .sp-ru :not(code) {
+  font-family:"Nunito","Trebuchet MS",sans-serif;
+  font-weight:700;
+  font-size-adjust:0.44;
+}
+
+.starve-profile .sp-ru h3,.starve-profile .sp-ru b,.starve-profile .sp-ru summary,
+.starve-profile .sp-ru .sp-text-button,.starve-profile .sp-text-button.sp-ru,.starve-profile .sp-ru .sp-import-bookmarklet {
+  font-weight:800;
+}
+
+/* Запасной способ — руками через консоль: свёрнут под основным */
+.sp-import-manual {
+  margin:0 0 6px;
+}
+
+.sp-import-manual summary {
+  color:#C49650;
+  font-size:12px;
+  cursor:pointer;
+}
+
+.sp-import-manual[open] summary {
+  margin-bottom:4px;
+}
+
+.sp-import code {
+  padding:1px 5px;
+  border-radius:4px;
+  background:#3A2A0D;
+  color:#fff;
+  font:12px/1.4 Consolas,"Courier New",monospace;
+  text-shadow:none;
+  user-select:all;
+}
+
+.starve-profile .sp-import-note {
+  margin:0 0 8px;
+  color:#C49650;
+  font-size:11px;
+}
+
+.sp-import textarea {
+  display:block;
+  width:100%;
+  min-height:54px;
+  resize:vertical;
+  padding:6px 8px;
+  border:2px solid #755219;
+  border-radius:7px;
+  outline:none;
+  background:#3A2A0D;
+  color:#fff;
+  font:12px/1.4 Consolas,"Courier New",monospace;
+  text-shadow:none;
+}
+
+.sp-import textarea:focus {
+  border-color:#E3B05A;
+}
+
+.sp-import-actions {
+  display:flex;
+  justify-content:flex-end;
+  gap:10px;
+  margin-top:8px;
+}
+
+/* Окно входа по почте и паролю (наше, views/login.js): рамка и палитра окна профиля, уже. Поля — и у него, и в профиле
+   (LOGIN & PASSWORD, .sp-security) */
+.starve-login {
+  width:min(360px,calc(100vw - 36px));   /* одна колонка: кнопка Google = ширина полей (владелец, 2026-11-27) */
+}
+
+/* Окно входа — наше: тень строго вниз (владелец, 2026-11-27: «тень слишком в бок уходит»); у профиля и лидерборда — как у
+   оригинала, -5px 6px */
+.starve-profile.starve-login {
+  box-shadow:0 6px 0 #302009;
+}
+
+.starve-login [hidden],.sp-security [hidden] {
+  display:none!important;
+}
+
+.sl-shell {
+  padding:14px 18px 12px;
+}
+
+.lg-head {   /* окно входа: lg-, не sl- — sl-head, sl-close есть у лидерборда (leaderboard_style.css), стили пересекались */
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:8px;
+}
+
+.starve-login .lg-head h2 {
+  color:#E3B05A;
+  font-size:24px;
+}
+
+/* Окно входа — фон и кнопки окна аккаунта оригинала (владелец, 2026-11-27): дерево (wood-bg.jpg — вырезано из account-box.png
+   под надписями и склеено с зеркальной копией, без шва), тёмная вставка внутри, кнопка Google — его картинка «LOGIN with
+   Google» (login-google-*.png, без перевода), красный крестик (close-button-account-*.png). Текста и хлеба с account-box.png нет */
+.starve-profile.starve-login {
+  border-color:#332417;
+  background:#4E3819 url("../img/wood-bg.jpg") center top / 100% auto repeat-y;
+}
+
+.starve-login .sl-shell {
+  padding:26px 30px 12px;   /* сверху — место под крестик; без тёмной вставки: дерево по всему окну (владелец, 2026-11-27) */
+}
+
+.starve-login .sl-links {
+  justify-content:center;
+}
+
+.starve-login .lg-head {
+  min-height:6px;
+  padding-right:36px;
+}
+
+.starve-profile .lg-close {
+  position:absolute;
+  top:4px;
+  right:4px;
+  z-index:1;
+  width:29px;
+  height:32px;
+  padding:0;
+  border:0;
+  background:transparent url("../img/close-button-account-out.png") center / 100% 100% no-repeat;
+  cursor:pointer;
+}
+
+.starve-profile .lg-close:hover {
+  background-image:url("../img/close-button-account-in.png");
+}
+
+.starve-profile .lg-close:active {
+  background-image:url("../img/close-button-account-click.png");
+}
+
+.starve-login .sl-google {
+  display:block;
+  width:100%;   /* по ширине полей (~300 px; у оригинала 248 — картинка 497 × 71 в половину) */
+  margin:0 auto;
+  aspect-ratio:497 / 71;
+  padding:0;
+  border:0;
+  background:transparent url("../img/login-google-out.png") center / 100% 100% no-repeat;
+  cursor:pointer;
+}
+
+.starve-login .sl-google:hover {
+  background-image:url("../img/login-google-in.png");
+}
+
+.starve-login .sl-google:active {
+  background-image:url("../img/login-google-click.png");
+}
+
+.starve-login .sl-or {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-top:14px;
+  color:#E6C68C;   /* на дереве — светлее, линии темнее (без тёмной вставки) */
+  font-size:14px;
+}
+
+.starve-login .sl-field {
+  color:#EBCB8F;
+  font-size:15px;
+}
+
+/* Окно входа — шрифт на 1–2 px крупнее, чем в панели профиля (владелец, 2026-11-27: на большом экране мелко) */
+.starve-login .sl-field input,.starve-login textarea {
+  font-size:15px;
+}
+
+.starve-profile.starve-login .sl-link {
+  font-size:14px!important;
+}
+
+.starve-profile.starve-login .sl-actions .sp-text-button {
+  padding:6px 14px 4px;
+  font-size:14px!important;
+}
+
+.starve-login .sl-note {
+  font-size:14px!important;
+}
+
+.starve-login .sl-or::before,.starve-login .sl-or::after {
+  content:"";
+  flex:1;
+  height:2px;
+  background:#2B1D0B;
+}
+
+.sl-providers {
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  margin-bottom:6px;   /* разделитель — «или по почте» (.sl-or), не линия */
+}
+
+.sl-field {
+  display:block;
+  margin:6px 0 0;
+  color:#C49650;
+  font-size:13px;
+}
+
+.sl-field input,.starve-login textarea {
+  display:block;
+  width:100%;
+  margin-top:2px;
+  padding:6px 8px;
+  border:2px solid #755219;
+  border-radius:7px;
+  outline:none;
+  background:#2C2009;
+  color:#fff;
+  font:14px/1.4 "Trebuchet MS",sans-serif;
+  text-shadow:none;
+}
+
+.starve-login textarea {
+  min-height:54px;
+  resize:vertical;
+  font:12px/1.4 Consolas,"Courier New",monospace;
+}
+
+.sl-field input:focus,.starve-login textarea:focus {
+  border-color:#E3B05A;
+}
+
+.sl-actions {
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  gap:12px;
+  margin-top:10px;
+}
+
+.sl-links {
+  display:flex;
+  flex-wrap:wrap;
+  gap:4px 14px;
+  margin-top:12px;
+}
+
+.starve-profile .sl-link {
+  padding:0;
+  border:0;
+  background:none;
+  color:#E3B05A;
+  font-size:13px!important;
+  text-decoration:underline;
+}
+
+.starve-login .sl-note {
+  margin-bottom:10px;
+  padding:10px 12px;
+  border-radius:10px;
+  background:rgba(30,21,8,.86);   /* инструкция — на тёмной подложке: на дереве не читалась (владелец, 2026-11-27) */
+  font-size:14px;
+  line-height:1.45;
+  text-shadow:none;
+}
+
+.starve-login .sl-note p {
+  margin:0;
+}
+
+.starve-login .sl-note ol {
+  margin:6px 0 0 20px;
+  padding:0;
+}
+
+.starve-login .sl-note li {
+  margin:4px 0;
+}
+
+.starve-login .sl-note .sl-tip {
+  margin-top:8px;
+  color:#D9BC86;
+}
+
+.starve-login .sl-note code {
+  background:#4A3415;   /* на тёмной подложке — светлее, чтобы команда выделялась */
+  color:#F3E2B8;
+}
+
+.starve-login .sl-note b {
+  color:#E3B05A;
+}
+
+.starve-login code {
+  padding:1px 5px;
+  border-radius:4px;
+  background:#2C2009;
+  font:12px/1.4 Consolas,"Courier New",monospace;
+  text-shadow:none;
+  user-select:all;
+}
+
+.starve-profile .sl-email {
+  margin:4px 0;
+  font-size:14px;
+}
+
+.sl-email b {
+  color:#E3B05A;
+}
+
+.sp-security .sl-field input {
+  background:#3A2A0D;
+}
